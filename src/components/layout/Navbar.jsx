@@ -17,7 +17,7 @@ const navItems = [
   { label: "About" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onAuthOpen }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -55,8 +55,8 @@ export default function Navbar() {
           </nav>
 
           <div className="hidden lg:flex items-center gap-3">
-            <button className="text-sm font-medium text-gray-700 hover:text-gray-900 px-3 py-2 rounded-lg hover:bg-gray-50 transition-all">Log in</button>
-            <button className="btn-primary text-white text-sm font-semibold px-5 py-2.5 rounded-xl">Get Started Free →</button>
+            <button onClick={() => onAuthOpen("login")} className="text-sm font-medium text-gray-700 hover:text-gray-900 px-3 py-2 rounded-lg hover:bg-gray-50 transition-all">Log in</button>
+            <button onClick={() => onAuthOpen("signup")} className="btn-primary text-white text-sm font-semibold px-5 py-2.5 rounded-xl">Get Started Free →</button>
           </div>
 
           <button className="lg:hidden p-2 text-gray-600" onClick={() => setMobileOpen(!mobileOpen)}>
@@ -77,8 +77,8 @@ export default function Navbar() {
                 </button>
               ))}
               <div className="pt-4 mt-2 border-t border-gray-100 flex flex-col gap-3">
-                <button className="w-full py-3 text-sm font-medium text-gray-700 border border-gray-200 rounded-xl">Log in</button>
-                <button className="btn-primary w-full py-3 text-sm font-semibold text-white rounded-xl">Get Started Free</button>
+                <button onClick={() => onAuthOpen("login")} className="w-full py-3 text-sm font-medium text-gray-700 border border-gray-200 rounded-xl">Log in</button>
+                <button onClick={() => onAuthOpen("signup")} className="btn-primary w-full py-3 text-sm font-semibold text-white rounded-xl">Get Started Free</button>
               </div>
             </nav>
           </motion.div>

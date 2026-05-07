@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-export default function CTA() {
+export default function CTA({ onAuthOpen }) {
   return (
     <section className="py-20 px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
@@ -26,7 +26,7 @@ export default function CTA() {
             <p className="text-gray-500 text-base mb-7 max-w-md lg:max-w-none">
               Join thousands of successful candidates who prepared smarter with PrepPilot.
             </p>
-            <button className="btn-primary inline-flex items-center gap-2 text-white font-semibold px-7 py-3.5 rounded-xl text-sm">
+            <button onClick={() => onAuthOpen("signup")} className="btn-primary inline-flex items-center gap-2 text-white font-semibold px-7 py-3.5 rounded-xl text-sm">
               Get Started for Free <ArrowRight size={16} />
             </button>
           </div>

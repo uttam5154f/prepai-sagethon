@@ -102,7 +102,7 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
 });
 
-export default function Hero() {
+export default function Hero({ onAuthOpen }) {
   return (
     <section className="hero-mesh pt-24 pb-16 lg:pt-28 lg:pb-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -130,7 +130,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.div {...fadeUp(0.32)} className="flex flex-wrap gap-3 mb-8">
-              <button className="btn-primary text-white font-semibold px-6 py-3 rounded-xl text-sm">
+              <button onClick={() => onAuthOpen("signup")} className="btn-primary text-white font-semibold px-6 py-3 rounded-xl text-sm">
                 Get Started Free
               </button>
               <button className="btn-outline text-gray-700 font-semibold px-6 py-3 rounded-xl text-sm flex items-center gap-2">

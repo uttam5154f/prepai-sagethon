@@ -8,18 +8,18 @@ import Stats from "../components/sections/Stats";
 import HowItWorks from "../components/sections/HowItWorks";
 import CTA from "../components/sections/CTA";
 
-export default function Landing() {
+export default function Landing({ onAuthOpen }) {
   return (
     <div className="min-h-screen bg-white">
-      <Navbar />
+      <Navbar onAuthOpen={onAuthOpen} />
       <main>
-        <Hero />
+        <Hero onAuthOpen={onAuthOpen} />
         <TrustedBy />
         <Features />
-        <MockInterview />
+        <MockInterview onAuthOpen={onAuthOpen} />
         <Stats />
         <HowItWorks />
-        <CTA />
+        <CTA onAuthOpen={onAuthOpen} />
       </main>
       <Footer />
     </div>

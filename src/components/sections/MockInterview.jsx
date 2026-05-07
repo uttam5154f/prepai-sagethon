@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { CheckCircle2, Mic, Video, Phone } from "lucide-react";
+import { CheckCircle2, Clock, Mic, Phone, Play, UserRound, Video } from "lucide-react";
 
 const bullets = [
   "Industry & role-specific questions",
@@ -17,9 +17,9 @@ const scores = [
   { label: "Subjective", val: 78, color: "#ec4899" },
 ];
 
-export default function MockInterview() {
+export default function MockInterview({ onAuthOpen }) {
   return (
-    <section id="how-it-works" className="py-20 bg-gray-50/60">
+    <section id="mock-interview" className="py-20 bg-gray-50/60">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row items-center gap-14">
 
@@ -47,11 +47,11 @@ export default function MockInterview() {
               ))}
             </ul>
             <div className="flex gap-3">
-              <button className="btn-primary text-white font-semibold px-6 py-3 rounded-xl text-sm">
+              <button onClick={() => onAuthOpen("signup")} className="btn-primary text-white font-semibold px-6 py-3 rounded-xl text-sm">
                 Try Mock Interview
               </button>
               <button className="btn-outline text-gray-700 font-semibold px-5 py-3 rounded-xl text-sm flex items-center gap-2">
-                Watch Demo <span className="text-xs">▶</span>
+                Watch Demo <Play size={14} aria-hidden="true" />
               </button>
             </div>
           </motion.div>
@@ -70,15 +70,17 @@ export default function MockInterview() {
                   <div className="w-2 h-2 rounded-full bg-red-400" />
                   <div className="w-2 h-2 rounded-full bg-amber-400" />
                   <div className="w-2 h-2 rounded-full bg-green-400" />
-                  <span className="ml-2 text-xs font-semibold text-gray-600">Software Engineer – Frontend</span>
+                  <span className="ml-2 text-xs font-semibold text-gray-600">Software Engineer - Frontend</span>
                 </div>
-                <span className="text-xs text-gray-400 font-mono">⏱ 15:30</span>
+                <span className="text-xs text-gray-400 font-mono flex items-center gap-1">
+                  <Clock size={12} aria-hidden="true" /> 15:30
+                </span>
               </div>
 
               <div className="flex gap-0">
                 {/* Video area */}
                 <div className="flex-1 relative bg-gradient-to-br from-gray-800 to-gray-900 min-h-[200px] flex items-center justify-center">
-                  <div className="text-6xl">👩‍💼</div>
+                  <UserRound size={64} className="text-white/85" aria-hidden="true" />
                   {/* AI suggestion bar */}
                   <div className="absolute bottom-3 left-3 right-3 bg-white/90 backdrop-blur-sm rounded-xl px-3 py-2">
                     <p className="text-[10px] text-violet-600 font-semibold">AI Suggestions</p>
